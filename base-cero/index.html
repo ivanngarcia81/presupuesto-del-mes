@@ -37,7 +37,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:
 .month{display:flex;align-items:center;gap:6px}.month button{width:44px;padding:0;display:grid;place-items:center}
 .month b{min-width:9.5em;text-align:center;font-weight:600}
 .eq{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:clamp(20px,3vw,36px)}
-.big{font:600 clamp(56px,11vw,116px)/.95 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#2ad4c0;overflow-wrap:anywhere}
+.eq>div:first-child{container-type:inline-size}
+.big{font:600 56px/1.05 Newsreader,Georgia,serif;font-size:min(clamp(56px,11vw,116px),calc(100cqi/(var(--n,2)*.58)));padding-top:.12em;letter-spacing:-.02em;color:#2ad4c0;white-space:nowrap}
 .big.bad{color:var(--bad)}
 .inc{display:grid;gap:8px}
 .inc .r{display:grid;grid-template-columns:minmax(0,1fr) 124px 44px;gap:6px}
@@ -264,6 +265,7 @@ function calc(){
  $('tinc').textContent=usd(inc);$('tasg').textContent=usd(asg);
  $('blab').textContent=bal<0?'Asignado de más':'Por asignar';
  for(const e of['bal','mbal']){$(e).textContent=usd(e=='bal'?Math.abs(bal):bal);$(e).classList.toggle('bad',bal<0)}
+ $('bal').style.setProperty('--n',$('bal').textContent.length);
  $('msg').textContent=!inc&&!asg?'Empieza con el ingreso neto del mes.':zero?'Listo: cada dólar ya tiene un trabajo.':bal<0?(inc?'Estás planificando más de lo que entra. Recorta en alguna categoría.':'Falta anotar tu ingreso del mes.'):'Asigna lo que queda hasta llegar a cero.';
  const bar=$('bar');if(!bar.children.length)bar.innerHTML=T.map(([k,t],i)=>`<button data-go="${k}" style="background:${TINT[i%3]}"><span>${t}</span></button>`).join('')+'<i></i><div id="lim"></div>';
  tot.forEach((c,i)=>{const b=bar.children[i],p=inc?Math.round(c.b/inc*100)+'% del ingreso':'';b.hidden=!c.b;b.style.flexGrow=c.b/1000;b.title=c.t+' '+usd(c.b)+(p?', '+p:'');b.setAttribute('aria-label',b.title);
