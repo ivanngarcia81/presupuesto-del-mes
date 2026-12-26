@@ -21,3 +21,16 @@ Es un solo archivo, `index.html`, sin instalación ni pasos de compilación. Áb
 - **Como artefacto de Claude:** en la cuenta de quien la abre, en `data/users/<id>/<año-mes>`.
 
 Este repositorio no contiene datos de ninguna persona. El mes de ejemplo usa datos inventados.
+
+## Presupuesto base cero (`base-cero/`)
+
+Segunda webapp, independiente de la anterior: un formulario mensual completo, sin división por semanas.
+
+- 12 categorías con renglones de Plan y Gastado, y el saldo por asignar siempre a la vista.
+- Sobres de efectivo: cuánto retirar y cuánto va en cada uno.
+- Cierre del mes: plan contra gastado por categoría.
+- Copia el plan del mes anterior y descarga en PDF o CSV.
+
+Se abre en `base-cero/index.html`; en un hosting estático queda en la ruta `/base-cero/`. No necesita compilación. Sube la carpeta completa: `jspdf.umd.min.js` (licencia MIT) es la librería que genera el PDF.
+
+Guarda igual que la otra: en el `localStorage` del navegador de cada persona, con claves `bc0:` (la app de semanas usa `ppto:`), así que las dos pueden vivir en el mismo dominio sin mezclarse. Una app no lee los datos de la otra.
